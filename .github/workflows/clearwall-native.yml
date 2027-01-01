@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'ClearWall-Chromium-v0.3.0.zip'
-      - 'native-gate.py'
+      - 'ClearWall-Chromium-v0.3.1.zip'
+      - 'native-gate-v031.py'
       - '.github/workflows/clearwall-native.yml'
 permissions:
   contents: read
@@ -16,10 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify and unpack exact source ZIP
         run: |
-          echo 'da0d8d6a1e3e8c940b69381f8f2cb852e7d40f9bf82a009ce685f68571c24ece  ClearWall-Chromium-v0.3.0.zip' | sha256sum -c -
+          echo '67c504ad9238bd1276630ab9e30aeab61fc244d6dbfd34edfe3c58dd9b80afd8  ClearWall-Chromium-v0.3.1.zip' | sha256sum -c -
           mkdir -p extension
-          unzip -q ClearWall-Chromium-v0.3.0.zip -d extension
-          cp native-gate.py extension/tests/native_gate.py
+          unzip -q ClearWall-Chromium-v0.3.1.zip -d extension
+          cp native-gate-v031.py extension/tests/native_gate.py
       - name: Install full Chromium for Playwright
         run: |
           python3 -m venv .qa-env
