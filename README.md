@@ -2,13 +2,13 @@
 
 A lightweight, local Manifest V3 extension for desktop Chromium browsers. ClearWall combines third-party ad and tracker network filtering with reversible page cleanup and optional YouTube skip controls. No account, API key or paid service is required.
 
-**Version 0.3.0 · Native blocked-request counter · 60,182 listed domains · 7,132 browser rules · 1.5 MB ZIP**
+**Version 0.3.1 candidate · Native blocked-request counter · 60,182 listed domains · 7,132 browser rules · 1.5 MB ZIP**
 
 > This is best-effort ad filtering, not a guarantee of an ad-free internet. YouTube non-skippable and server-inserted ads can remain.
 
 ## Download & install
 
-**[Source preview v0.3.0 (ZIP)](./ClearWall-Chromium-v0.3.0.zip)** — unpacked extension and complete editable source. Native verification pending; on the creator's PC v0.3.0 showed ads and a zero counter. Not a verified release.
+**[Source preview v0.3.1 (ZIP)](./ClearWall-Chromium-v0.3.1.zip)** — unpacked extension and complete editable source. The v0.3.1 candidate fixes the popup hostname fallback without requesting additional permissions; native regression is pending. The previous v0.3.0 showed ads and a zero counter on the creator's PC.
 
 1. Download the ZIP and right-click → **Extract All**. Keep the extracted folder in a permanent location.
 2. Open one of the following pages in the browser address bar:
@@ -21,7 +21,7 @@ A lightweight, local Manifest V3 extension for desktop Chromium browsers. ClearW
 
 ![Illustrated Chrome installation steps](./install-guide.png)
 
-*Illustrated Windows installation guide from v0.2.0. The same steps apply to v0.3.0: use the newer ZIP above.*
+*Illustrated Windows installation guide from v0.2.0. The same steps apply to v0.3.1: use the newer ZIP above.*
 
 ## What it can do
 
@@ -71,9 +71,9 @@ python tests/static_qa.py
 node tests/background_qa.js
 ```
 
-39 checks passed: 15 static checks, 9 background API mock checks and 15 actual Chromium DOM/popup fixture checks (including zero, simulated count increments, reset and unavailable state). The original native browser extension test could not run in the build environment because the browser's internal socket was blocked. The creator reported v0.2 was running, but v0.3 showed ads and a zero counter across the websites tried; independent live-site coverage is unverified. Native Chromium CI is pending and runs controlled HTTPS fixtures, including actual DNR requests and native badge increment/reset. No live YouTube ad guarantee. Test harness notes in `QA.md`.
+39 checks passed: 15 static checks, 9 background API mock checks and 15 actual Chromium DOM/popup fixture checks (including zero, simulated count increments, reset and unavailable state). The original native browser extension test could not run in the build environment because the browser's internal socket was blocked. The creator reported v0.2 was running, but v0.3 showed ads and a zero counter across the websites tried; independent live-site coverage is unverified. [Native v0.3.0 CI](https://github.com/satyamk86480-bit/clearwall-browser/actions/runs/53121980741) proved two shipped-domain requests blocked before reaching the controlled HTTPS server, native badge 0→1→2/reset, pause and exception behavior. The popup failed because the site URL was unavailable without an active-tab grant in the automated test. v0.3.1 adds a private same-extension top-frame hostname fallback and is awaiting native regression. No live YouTube ad guarantee. Test harness notes in `QA.md`.
 
-ZIP SHA-256: `da0d8d6a1e3e8c940b69381f8f2cb852e7d40f9bf82a009ce685f68571c24ece`
+v0.3.1 ZIP SHA-256: `67c504ad9238bd1276630ab9e30aeab61fc244d6dbfd34edfe3c58dd9b80afd8`
 
 ## Credits & licensing
 
