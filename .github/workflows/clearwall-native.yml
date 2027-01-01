@@ -1,0 +1,35 @@
+name: ClearWall native Chromium QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ClearWall-Chromium-v0.3.0.zip'
+      - 'native-gate.py'
+      - '.github/workflows/clearwall-native.yml'
+permissions:
+  contents: read
+jobs:
+  browser-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unpack exact source ZIP
+        run: |
+          echo 'da0d8d6a1e3e8c940b69381f8f2cb852e7d40f9bf82a009ce685f68571c24ece  ClearWall-Chromium-v0.3.0.zip' | sha256sum -c -
+          mkdir -p extension
+          unzip -q ClearWall-Chromium-v0.3.0.zip -d extension
+          cp native-gate.py extension/tests/native_gate.py
+      - name: Install full Chromium for Playwright
+        run: |
+          python3 -m venv .qa-env
+          .qa-env/bin/python -m pip install playwright==1.62.0
+          .qa-env/bin/python -m playwright install --with-deps chromium
+      - name: Static and background checks
+        working-directory: extension
+        run: |
+          ../.qa-env/bin/python tests/static_qa.py
+          node tests/background_qa.js
+      - name: Actual native extension, DNR and badge test
+        working-directory: extension
+        run: ../.qa-env/bin/python tests/native_gate.py
